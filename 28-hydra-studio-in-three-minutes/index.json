@@ -1,6 +1,6 @@
 {
   "title": "28. Hydra Studio in three minutes",
-  "description": "Open a visual ETL editor with a project already loaded — 480 retail orders, cast, filter, derive, aggregate, sort — press Run, then read the YAML on disk that the canvas was a view of. No install, no Docker, no account. In about 3 minutes.",
+  "description": "Open a visual ETL editor with a project already loaded \u2014 480 retail orders, cast, filter, derive, aggregate, sort \u2014 press Run, then read the YAML on disk that the canvas was a view of. No install, no Docker, no account. In about 3 minutes.",
   "details": {
     "intro": {
       "text": "intro.md",
@@ -9,19 +9,24 @@
     },
     "steps": [
       {
-        "title": "Open Studio",
+        "title": "Check the engine answers",
         "text": "step1/text.md",
         "verify": "step1/verify.sh"
       },
       {
-        "title": "Run it",
+        "title": "Open Studio",
         "text": "step2/text.md",
         "verify": "step2/verify.sh"
       },
       {
-        "title": "The canvas was a view of your repository",
+        "title": "Run it",
         "text": "step3/text.md",
         "verify": "step3/verify.sh"
+      },
+      {
+        "title": "The canvas was a view of your repository",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
       }
     ],
     "finish": {
@@ -31,7 +36,10 @@
   "environment": {
     "showdashboard": true,
     "dashboards": [
-      {"name": "Hydra Studio", "port": 5678}
+      {
+        "name": "Hydra Studio",
+        "port": 5678
+      }
     ]
   },
   "backend": {

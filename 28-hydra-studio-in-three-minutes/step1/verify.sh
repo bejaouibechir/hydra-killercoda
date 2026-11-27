@@ -1,4 +1,7 @@
 #!/bin/bash
-curl -fsS http://127.0.0.1:5678/api/health 2>/dev/null | grep -q '"status":"ok"' || exit 1
-curl -fsS http://127.0.0.1:5678/api/projects 2>/dev/null | grep -q 'retail-revenue' || exit 1
-exit 0
+# The engine answers, however it got installed: the lab's venv, the PATH symlink,
+# or the pip command the learner ran in this step.
+for c in hdrctl /opt/hydra/bin/hdrctl /usr/local/bin/hdrctl; do
+  "$c" --version 2>/dev/null | grep -qi "hydra" && exit 0
+done
+exit 1

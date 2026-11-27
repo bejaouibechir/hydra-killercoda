@@ -1,19 +1,13 @@
-# The canvas was a view of your repository
+# Run it
 
-This is the only step with a terminal. Two commands.
+In Studio, with `workflow1` open, press **Run**.
 
-The pipeline you just ran, as it sits on disk:
+The run takes well under a second. The run page shows the step `job1` succeeding, with its duration and its log lines.
 
-`cat /root/lab/retail-revenue/jobs/job1/transformations.yaml`{{exec}}
+What just happened: 480 orders were read, the `refunded` and `pending` ones dropped, a `net_revenue` column computed from quantity, unit price and discount, then the rows grouped into 12 region × category totals and sorted by revenue.
 
-Five keys — `cast`, `filter`, `calculate`, `aggregate`, `sort` — in the order of the five boxes on the canvas. Note that the box Studio labels **Derive** writes `calculate` in the YAML; the palette label and the DSL operation are not always the same word.
+The result was written to `jobs/job1/data/revenue-by-region.csv`. You can open it from the Studio file browser, or wait for step 3.
 
-And the result of the run:
+One detail worth knowing before you compare Hydra to anything else: this run was not an in-browser preview. Studio asked the same engine that `hdrctl run` calls, in the same process that serves this page.
 
-`cat /root/lab/retail-revenue/jobs/job1/data/revenue-by-region.csv`{{exec}}
-
-That is the whole claim of this lab. There is no Studio format, no export step, no database holding a second copy of the graph. Edit the YAML in your editor and Studio redraws it; move a box in Studio and the YAML changes. `git diff` works on both.
-
-For the same project driven entirely from the command line, including `hdrctl serve` as a REST API, see the other labs in this collection.
-
-Click **Check** to finish.
+Click **Check** once the run shows as successful.

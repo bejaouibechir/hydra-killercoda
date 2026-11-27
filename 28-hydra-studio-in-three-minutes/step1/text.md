@@ -1,17 +1,23 @@
-# Open Studio
+# Check the engine answers
 
-Studio is already serving on port 5678 of this environment.
+Thirty seconds of insurance before anything else. This sandbox installs Hydra ETL from PyPI when the container starts, and a container with a cold network sometimes misses that download.
 
-**[Open Hydra Studio]({{TRAFFIC_HOST1_5678}})**
+Ask the engine its version:
 
-If the tab above does not open, use the **Hydra Studio** tab at the top of this window.
+`hdrctl --version`{{exec}}
 
-On the home page you will see one project card, **retail-revenue**. Open it, then open the workflow **workflow1** and its job **job1**.
+**If you see a version line** — `hydra 0.22.0 | Hydra ETL Framework | ...` — the install is good. Go to step 2.
 
-What you are looking at was not drawn in Studio. It was scaffolded on disk by `hdrctl init` and written as YAML; Studio read those files and laid out the graph:
+**If you see `command not found`**, install it yourself. One command, no configuration:
 
-- one source — `orders_csv`, 480 rows of retail orders
-- five transformations — Cast, Filter, Derive, Aggregate, Sort
-- one destination — `revenue_csv`
+`python3 -m pip install --break-system-packages "hydra-etl[server]" || python3 -m pip install "hydra-etl[server]"`{{exec}}
 
-Click **Check** once Studio is open.
+`hdrctl --version`{{exec}}
+
+Once that prints a version, wait about fifteen seconds and go to step 2: the lab's watchdog notices the engine, builds the demo project and starts Studio by itself. If you would rather not wait, do it in one command:
+
+`cd /root/lab && nohup hdrctl serve --host 0.0.0.0 --port 5678 --workspace /root/lab > /tmp/studio.log 2>&1 &`{{exec}}
+
+Two things worth knowing, since they are the honest version of what this lab does rather than a promise: the setup retries the install on its own, up to three different ways, and the port always answers — while the engine is installing you get a status page, not a proxy error.
+
+Click **Check** once `hdrctl --version` prints a version.

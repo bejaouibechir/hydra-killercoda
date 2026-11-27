@@ -1,13 +1,19 @@
-# Run it
+# Open Studio
 
-In Studio, with `workflow1` open, press **Run**.
+Studio is already serving on port 5678 of this environment.
 
-The run takes well under a second. The run page shows the step `job1` succeeding, with its duration and its log lines.
+**[Open Hydra Studio]({{TRAFFIC_HOST1_5678}})**
 
-What just happened: 480 orders were read, the `refunded` and `pending` ones dropped, a `net_revenue` column computed from quantity, unit price and discount, then the rows grouped into 12 region × category totals and sorted by revenue.
+If the tab above does not open, use the **Hydra Studio** tab at the top of this window.
 
-The result was written to `jobs/job1/data/revenue-by-region.csv`. You can open it from the Studio file browser, or wait for step 3.
+If you land on a dark page saying the engine is still being set up, that is this lab's status page, not an error: leave it open. It refreshes itself and turns into Studio as soon as the port is handed over.
 
-One detail worth knowing before you compare Hydra to anything else: this run was not an in-browser preview. Studio asked the same engine that `hdrctl run` calls, in the same process that serves this page.
+On the Studio home page you will see one project card, **retail-revenue**. Open it, then open the workflow **workflow1** and its job **job1**.
 
-Click **Check** once the run shows as successful.
+What you are looking at was not drawn in Studio. It was scaffolded on disk by `hdrctl init` and written as YAML; Studio read those files and laid out the graph:
+
+- one source — `orders_csv`, 480 rows of retail orders
+- five transformations — Cast, Filter, Derive, Aggregate, Sort
+- one destination — `revenue_csv`
+
+Click **Check** once Studio is open.
